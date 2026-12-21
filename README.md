@@ -14,7 +14,11 @@ Descrizioni, impostazioni, avvisi e finestre di dialogo in italiano. Bloodhound,
 ![Testi tradotti](https://img.shields.io/badge/testi-3878-555?style=flat-square)
 ![Senza Gradle](https://img.shields.io/badge/compila-senza_Gradle-555?style=flat-square)
 
-[Glossario](GLOSARIO.md) · [Come funziona](#come-funziona) · [Compilare](#compilare) · [Limitazioni](#limitazioni)
+[Screenshot](docs/CAPTURAS.md) · [Glossario](GLOSARIO.md) · [Come funziona](#come-funziona) · [Compilare](#compilare) · [Limitazioni](#limitazioni)
+
+<img src="docs/img/capturas/ajustes-bloodhound.png" width="100%" alt="Impostazioni di Bloodhound in ATAK-CIV tradotte in italiano da atak-it">
+
+<img src="docs/img/capturas/menu-herramientas.jpg" width="100%" alt="Menu strumenti di ATAK-CIV in italiano">
 
 </div>
 

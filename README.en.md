@@ -14,6 +14,12 @@ Descriptions, settings, alerts and dialogs in Italian. Bloodhound, Geofence and 
 ![Translated strings](https://img.shields.io/badge/strings-3878-555?style=flat-square)
 ![No Gradle](https://img.shields.io/badge/builds-without_Gradle-555?style=flat-square)
 
+[Screenshots](docs/CAPTURAS.md) · [Glossary](GLOSARIO.md)
+
+<img src="docs/img/capturas/ajustes-bloodhound.png" width="100%" alt="ATAK-CIV Bloodhound settings translated by atak-it">
+
+<img src="docs/img/capturas/menu-herramientas.jpg" width="100%" alt="ATAK-CIV tools menu translated by atak-it">
+
 </div>
 
 ## Why
