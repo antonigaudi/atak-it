@@ -8,7 +8,7 @@ Descriptions, settings, alerts and dialogs in Italian. Bloodhound, Geofence and 
 [🇮🇹 Italiano](README.md) · 🇬🇧 English
 
 ![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=for-the-badge)
-![Status: not yet tested in ATAK](https://img.shields.io/badge/status-not_yet_tested-orange?style=for-the-badge)
+![Status: tested in ATAK 4.6](https://img.shields.io/badge/status-tested_in_ATAK_4.6-2ea44f?style=for-the-badge)
 
 ![ATAK-CIV 4.6](https://img.shields.io/badge/ATAK--CIV-4.6-6b7d2b?style=flat-square)
 ![Translated strings](https://img.shields.io/badge/strings-3878-555?style=flat-square)
@@ -73,8 +73,6 @@ Spanish translation from atak-es (`es`, for reference only) and the Italian one 
 
 ## Limitations
 
-- **Not yet tested in ATAK.** The code is the same as atak-es, which has been tested, but some Italian strings may
-  not fit or may read badly in context.
 - Toasts are drawn by Android 11+ outside ATAK and are not translated.
 - Text rendered inside the map (map widgets) is not translated.
 - Styled text (bold in some dialogs) loses its styling.

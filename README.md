@@ -8,7 +8,7 @@ Descrizioni, impostazioni, avvisi e finestre di dialogo in italiano. Bloodhound,
 🇮🇹 Italiano · [🇬🇧 English](README.en.md)
 
 ![Licenza: GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0--or--later-blue?style=for-the-badge)
-![Stato: da provare in ATAK](https://img.shields.io/badge/stato-da_provare-orange?style=for-the-badge)
+![Stato: provato in ATAK 4.6](https://img.shields.io/badge/stato-provato_in_ATAK_4.6-2ea44f?style=for-the-badge)
 
 ![ATAK-CIV 4.6](https://img.shields.io/badge/ATAK--CIV-4.6-6b7d2b?style=flat-square)
 ![Testi tradotti](https://img.shields.io/badge/testi-3878-555?style=flat-square)
@@ -84,8 +84,6 @@ revisionata di atak-es (`es`, solo come riferimento) e quella italiana (`it`). M
 
 ## Limitazioni
 
-- **Non è ancora stato provato in ATAK.** Il codice è quello di atak-es, che è stato provato, ma la traduzione
-  italiana può avere testi che non entrano nello spazio disponibile o che nel contesto suonano male.
 - **I messaggi a comparsa (toast)** da Android 11 vengono disegnati dal sistema, fuori da ATAK, e non si traducono.
 - **Ciò che viene disegnato dentro la mappa** non si traduce.
 - Solo per **ATAK-CIV 4.6.0.5**. Con altre versioni, i testi nuovi restano in inglese.
