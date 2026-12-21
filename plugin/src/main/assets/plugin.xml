@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin>
+    <extension
+        type="transapps.maps.plugin.lifecycle.Lifecycle"
+        impl="it.atakit.plugin.ItalianoLifecycle"
+        singleton="true" />
+</plugin>
