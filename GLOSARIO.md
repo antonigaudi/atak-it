@@ -8,7 +8,7 @@ Lo stile segue le convenzioni di Android in italiano: imperativo con il *tu* nei
 ## Restano in inglese
 
 Gli stessi di [atak-es](https://github.com/antonigaudi/atak-es): Bloodhound, Geofence, GeoChat, Data Package,
-Mission Package, Point Dropper, Range & Bearing (R&B), Red X, Quick Pic, Lasso, Digital Pointer, Jumpmaster,
+Mission Package, Point Dropper, Range & Bearing (R&B), Red X, Quick Pic, Lasso, Digital Pointer, Rubber Sheet, Rubber Model, Jumpmaster,
 Spot Map, Bullseye, Danger Close, 9-Line, 5-Line, CASEVAC, MEDEVAC, CAS, TAK Server, Bread Crumbs, track,
 plugin, widget, file e le sigle (MGRS, UTM, HAE, MSL, AGL, GPS, KML, KMZ, GPX…).
 

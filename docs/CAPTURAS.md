@@ -3,7 +3,7 @@
 # Screenshot
 
 **ATAK-CIV 4.6.0.5 con il plugin atak-it caricato.**<br>
-I nomi degli strumenti (Bloodhound, Geofence, Data Packages, Quick Pic…) restano in inglese di proposito: vedi il
+I nomi degli strumenti (Bloodhound, Geofence, Data Packages, Quick Pic, Rubber Sheet…) restano in inglese di proposito: vedi il
 [glossario](../GLOSARIO.md).
 
 [← Torna al README](../README.md)

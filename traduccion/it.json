@@ -2937,13 +2937,13 @@
   },
   "creating_rubber_model": {
    "en": "Creating rubber model for %s…",
-   "es": "Creando modelo elástico para %s…",
-   "it": "Creazione del rubber model per %s…"
+   "es": "Creando el Rubber Model para %s…",
+   "it": "Creazione del Rubber Model per %s…"
   },
   "creating_rubber_sheet": {
    "en": "Creating rubber sheet for %s…",
-   "es": "Creando lámina elástica para %s…",
-   "it": "Creazione del rubber sheet per %s…"
+   "es": "Creando el Rubber Sheet para %s…",
+   "it": "Creazione del Rubber Sheet per %s…"
   },
   "csv_Export_Header_summ": {
    "en": "Include column headers for CSV exports.",
@@ -15302,8 +15302,8 @@
   },
   "remove_model_msg": {
    "en": "Remove rubber model '%s'?",
-   "es": "¿Quitar el modelo elástico '%s'?",
-   "it": "Rimuovere il rubber model '%s'?"
+   "es": "¿Quitar el Rubber Model '%s'?",
+   "it": "Rimuovere il Rubber Model '%s'?"
   },
   "remove_point_dialogue": {
    "en": "Remove point in this shape?",
@@ -15322,8 +15322,8 @@
   },
   "remove_rs_msg": {
    "en": "Remove rubber sheet '%s'?",
-   "es": "¿Quitar la lámina elástica '%s'?",
-   "it": "Rimuovere il rubber sheet '%s'?"
+   "es": "¿Quitar el Rubber Sheet '%s'?",
+   "it": "Rimuovere il Rubber Sheet '%s'?"
   },
   "remove_selected": {
    "en": "Remove Selected",
@@ -16137,7 +16137,7 @@
   },
   "rubber_sheet": {
    "en": "Rubber Sheet",
-   "es": "Lámina elástica",
+   "es": "Rubber Sheet",
    "it": "Rubber Sheet"
   },
   "s_band": {
