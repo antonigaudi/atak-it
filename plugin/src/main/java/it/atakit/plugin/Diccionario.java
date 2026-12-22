@@ -11,6 +11,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -39,8 +40,13 @@ final class Diccionario {
             "%(?:(\\d+)\\$)?[-#+ 0,(]*\\d*(?:\\.\\d+)?([a-zA-Z%])");
 
     private final Map<String, String> exactos = new HashMap<>();
+    /** Claves de "exactos" que salen de quitar los espacios a otro texto. */
+    private final Set<String> recortados = new HashSet<>();
     private final List<Patron> patrones = new ArrayList<>();
+    private final Set<String> conFormato = new HashSet<>();
     private final Set<String> salidas = new HashSet<>();
+    /** Textos de ATAK en el idioma del dispositivo, cuando no es el inglés. */
+    private final Set<String> locales = new HashSet<>();
     private final Map<String, String> cache = new LinkedHashMap<String, String>(256, 0.75f, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<String, String> e) {
@@ -48,6 +54,16 @@ final class Diccionario {
         }
     };
     private static final String SIN_TRADUCCION = "\u0000";
+
+    /**
+     * Prefijos de una sola palabra que ATAK completa con un nombre o un número. Los
+     * demás ("Route ", "Move ", "Type "…) no se usan como prefijo: cambiarían los
+     * nombres que pone el usuario, como una ruta llamada "Route 1".
+     */
+    private static final Set<String> PREFIJOS_SUELTOS = new HashSet<>(Arrays.asList(
+            "Attached", "Delete", "Direction", "Duration", "ELEVATION", "Export", "Exported",
+            "Exporting", "Imported", "Importing", "Invalid", "Radius", "Remove", "Searching",
+            "Version"));
 
     private int nStrings, nArrays;
 
@@ -62,43 +78,11 @@ final class Diccionario {
         String pkg = host.getPackageName();
 
         JSONObject strings = json.optJSONObject("strings");
-        if (strings != null) {
-            Iterator<String> it = strings.keys();
-            while (it.hasNext()) {
-                String nombre = it.next();
-                String ca = strings.getString(nombre);
-                int id = actual.getIdentifier(nombre, "string", pkg);
-                if (id == 0 || ca.isEmpty())
-                    continue;
-                d.anadir(ingles.getString(id), ca);
-                d.anadir(actual.getString(id), ca);
-                d.nStrings++;
-            }
-        }
-
+        if (strings == null)
+            strings = new JSONObject();
         JSONObject arrays = json.optJSONObject("arrays");
-        if (arrays != null) {
-            Iterator<String> it = arrays.keys();
-            while (it.hasNext()) {
-                String nombre = it.next();
-                JSONArray ca = arrays.getJSONArray(nombre);
-                int id = actual.getIdentifier(nombre, "array", pkg);
-                if (id == 0)
-                    continue;
-                String[] en = ingles.getStringArray(id);
-                String[] cur = actual.getStringArray(id);
-                for (int i = 0; i < ca.length(); i++) {
-                    String t = ca.optString(i, "");
-                    if (t.isEmpty())
-                        continue;
-                    if (i < en.length)
-                        d.anadir(en[i], t);
-                    if (i < cur.length)
-                        d.anadir(cur[i], t);
-                }
-                d.nArrays++;
-            }
-        }
+        if (arrays == null)
+            arrays = new JSONObject();
 
         // Textos que ATAK escribe directamente en su código, sin recurso:
         // texto original en inglés -> traducción.
@@ -111,8 +95,73 @@ final class Diccionario {
             }
         }
 
+        // Primero lo que ATAK muestra en este dispositivo. Su traducción automática usa a
+        // veces la misma palabra para textos distintos ("Título" es Title y Heading):
+        // se queda el primero, así que los recursos de "preferidos" van delante.
+        JSONArray preferidos = json.optJSONArray("preferidos");
+        for (int i = 0; preferidos != null && i < preferidos.length(); i++) {
+            String nombre = preferidos.getString(i);
+            int id = actual.getIdentifier(nombre, "string", pkg);
+            if (id != 0 && strings.has(nombre))
+                d.anadirLocal(ingles.getString(id), actual.getString(id), strings.getString(nombre));
+        }
+        d.anadirRecursos(strings, arrays, ingles, actual, pkg);
+        d.anadirRecursos(strings, arrays, ingles, null, pkg);
+
         d.ordenar();
         return d;
+    }
+
+    /** Añade los textos en inglés o, si se indica "actual", los del idioma del dispositivo. */
+    private void anadirRecursos(JSONObject strings, JSONObject arrays, Resources ingles,
+            Resources actual, String pkg) throws Exception {
+        Iterator<String> it = strings.keys();
+        while (it.hasNext()) {
+            String nombre = it.next();
+            String t = strings.getString(nombre);
+            int id = ingles.getIdentifier(nombre, "string", pkg);
+            if (id == 0 || t.isEmpty())
+                continue;
+            if (actual == null) {
+                anadir(ingles.getString(id), t);
+                nStrings++;
+            } else {
+                anadirLocal(ingles.getString(id), actual.getString(id), t);
+            }
+        }
+
+        it = arrays.keys();
+        while (it.hasNext()) {
+            String nombre = it.next();
+            JSONArray lista = arrays.getJSONArray(nombre);
+            int id = ingles.getIdentifier(nombre, "array", pkg);
+            if (id == 0)
+                continue;
+            String[] en = ingles.getStringArray(id);
+            String[] cur = actual == null ? en : actual.getStringArray(id);
+            for (int i = 0; i < lista.length(); i++) {
+                String t = lista.optString(i, "");
+                if (t.isEmpty() || i >= cur.length)
+                    continue;
+                if (actual == null)
+                    anadir(en[i], t);
+                else
+                    anadirLocal(i < en.length ? en[i] : null, cur[i], t);
+            }
+            if (actual == null)
+                nArrays++;
+        }
+    }
+
+    /** Añade el texto que ATAK muestra en el idioma del dispositivo, si no es el inglés. */
+    void anadirLocal(String en, String local, String trad) {
+        if (local == null)
+            return;
+        if (!local.equals(en)) {
+            locales.add(local);
+            locales.add(local.trim());
+        }
+        anadir(local, trad);
     }
 
     /** Los patrones más específicos (más texto fijo) se prueban antes. */
@@ -140,7 +189,7 @@ final class Diccionario {
             }
         }
         if (tieneFormato) {
-            Patron p = Patron.crear(origen, trad);
+            Patron p = conFormato.add(origen) ? Patron.crear(origen, trad) : null;
             if (p != null)
                 patrones.add(p);
             return;
@@ -148,15 +197,19 @@ final class Diccionario {
 
         String o = origen.replace("%%", "%");
         String t = trad.replace("%%", "%");
-        if (!exactos.containsKey(o))
+        // Un texto exacto manda sobre el recorte de otro: "Select" sobre "Select ".
+        if (!exactos.containsKey(o) || recortados.remove(o))
             exactos.put(o, t);
         String ot = o.trim();
-        if (!ot.equals(o) && !ot.isEmpty() && !exactos.containsKey(ot))
+        if (!ot.equals(o) && !ot.isEmpty() && !exactos.containsKey(ot)) {
             exactos.put(ot, t.trim());
+            recortados.add(ot);
+        }
 
         // "Exported " suele ir seguido de un nombre: "Exported mapa.kmz".
-        if (o.length() > ot.length() && o.endsWith(" ") && ot.length() >= 4) {
-            Patron p = Patron.crear(o + "%s", t.endsWith(" ") ? t + "%s" : t + " %s");
+        boolean suelto = ot.indexOf(' ') < 0 && Character.isLetterOrDigit(ot.isEmpty() ? ' ' : ot.charAt(ot.length() - 1));
+        if (o.endsWith(" ") && ot.length() >= 4 && (!suelto || PREFIJOS_SUELTOS.contains(ot))) {
+            Patron p = !conFormato.add(o + "%s") ? null : Patron.crear(o + "%s", t.endsWith(" ") ? t + "%s" : t + " %s");
             if (p != null)
                 patrones.add(p);
         }
@@ -164,9 +217,13 @@ final class Diccionario {
 
     /** Devuelve la traducción de un texto visible, o null si no hay. */
     String traducir(String s) {
-        if (s == null || s.isEmpty() || salidas.contains(s))
+        if (s == null || s.isEmpty())
             return null;
         String t = exactos.get(s);
+        // Una traducción nuestra puede coincidir con un texto de ATAK: "Red" es el color
+        // en inglés y también Network en español. Si viene del inglés, se traduce.
+        if (salidas.contains(s) && (t == null || locales.contains(s)))
+            return null;
         if (t != null)
             return t;
 

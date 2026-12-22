@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import com.atakmap.coremap.log.Log;
 
+import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -35,10 +36,12 @@ final class Traductor {
     private final Map<View, ViewTreeObserver.OnGlobalLayoutListener> raices = new WeakHashMap<>();
     /** Último texto que pusimos en cada vista, para no traducir dos veces. */
     private final Map<TextView, String> puestos = new WeakHashMap<>();
+    private final Map<TextView, String> puestosHint = new WeakHashMap<>();
 
     private Object wmGlobal;
     private Field campoVistas;
     private boolean activo;
+    private boolean falloAvisado;
 
     private final Runnable repaso = new Runnable() {
         @Override
@@ -86,6 +89,8 @@ final class Traductor {
                 vto.removeOnGlobalLayoutListener(e.getValue());
         }
         raices.clear();
+        puestos.clear();
+        puestosHint.clear();
     }
 
     /** Raíces de todas las ventanas de la aplicación. */
@@ -102,8 +107,11 @@ final class Traductor {
                     }
                 }
             } catch (Throwable t) {
-                Log.w(TAG, "no se pudieron leer las ventanas", t);
-                wmGlobal = null;
+                // Puede ser puntual (la lista cambia mientras se lee): se reintenta
+                // en el siguiente repaso y solo se avisa una vez.
+                if (!falloAvisado)
+                    Log.w(TAG, "no se pudieron leer las ventanas", t);
+                falloAvisado = true;
             }
         }
         if (lista.isEmpty()) {
@@ -117,9 +125,13 @@ final class Traductor {
     private void enganchar(final View raiz) {
         if (raices.containsKey(raiz))
             return;
+        // Referencia débil: el listener es un valor de "raices" y, si retuviera la
+        // vista, su clave no se liberaría nunca.
+        final WeakReference<View> ref = new WeakReference<>(raiz);
         ViewTreeObserver.OnGlobalLayoutListener l = () -> {
-            if (activo)
-                recorrer(raiz);
+            View v = ref.get();
+            if (activo && v != null)
+                recorrer(v);
         };
         raiz.getViewTreeObserver().addOnGlobalLayoutListener(l);
         raices.put(raiz, l);
@@ -143,9 +155,12 @@ final class Traductor {
     private void traducir(TextView tv) {
         CharSequence hint = tv.getHint();
         if (hint != null && hint.length() > 0) {
-            String t = dic.traducir(hint.toString());
-            if (t != null)
+            String h = hint.toString();
+            String t = h.equals(puestosHint.get(tv)) ? null : dic.traducir(h);
+            if (t != null && !t.equals(h)) {
+                puestosHint.put(tv, t);
                 tv.setHint(t);
+            }
         }
         // Lo que escribe el usuario no se toca.
         if (tv instanceof EditText)

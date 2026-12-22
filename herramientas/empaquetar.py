@@ -8,7 +8,10 @@ referencia) y la traducción al italiano ("it"). El plugin solo necesita nombre 
 Comprobaciones (si alguna falla, no se genera nada):
   - los especificadores de formato (%s, %1$d…) son los mismos en "en" y en "it";
   - las listas traducidas tienen tantos elementos como las originales;
-  - un mismo texto en inglés se traduce siempre igual.
+  - un mismo texto en inglés se traduce siempre igual, también en listas y "codigo";
+  - se conservan los espacios y saltos de línea de los extremos.
+La sección "preferidos" lista los recursos que ganan cuando ATAK, en el idioma del
+dispositivo, usa la misma palabra para textos distintos.
 La sección "codigo" recoge textos que ATAK escribe en su código y no en sus
 recursos, como {"%d Items": "%d elementi"}.
 Avisa (sin fallar) si un término del glosario que se mantiene en inglés falta en
@@ -47,6 +50,11 @@ def especificadores(s):
     return Counter(out)
 
 
+def extremos(s):
+    """Espacios y saltos de línea con que empieza y acaba un texto."""
+    return s[:len(s) - len(s.lstrip())], s[len(s.rstrip()):]
+
+
 def main():
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
@@ -66,6 +74,9 @@ def main():
             if t.lower() in e["en"].lower() and t.lower() not in es.lower():
                 avisos.append(f"string/{nombre}: falta «{t}» → {es!r}")
         salida["strings"][nombre] = es
+        if extremos(e["en"]) != extremos(es):
+            errores.append(f"string/{nombre}: espacios o saltos distintos en los extremos\n"
+                           f"   en: {e['en']!r}\n   trad: {es!r}")
         # En pantalla solo se ve el texto, no el recurso: un mismo texto en
         # inglés tiene que traducirse siempre igual.
         previo = vistos.setdefault(e["en"], (nombre, es))
@@ -79,13 +90,29 @@ def main():
             continue
         if len(es) != len(e["en"]):
             errores.append(f"array/{nombre}: {len(es)} elementos, el original tiene {len(e['en'])}")
+        for i, (a, b) in enumerate(zip(e["en"], es)):
+            if especificadores(a) != especificadores(b):
+                errores.append(f"array/{nombre}[{i}]: formato distinto: {a!r} → {b!r}")
+            previo = vistos.setdefault(a, (nombre, b))
+            if previo[1] != b:
+                errores.append(f"array/{nombre}[{i}]: «{a}» ya se traduce como {previo[1]!r} "
+                               f"en {previo[0]}, aquí como {b!r}")
         salida["arrays"][nombre] = es
 
     # Textos escritos en el código de ATAK (no son recursos): {"en": "it"}.
     for en, es in fuente.get("codigo", {}).items():
         if especificadores(en) != especificadores(es):
             errores.append(f"codigo: formato distinto\n   en: {en!r}\n   {idioma}: {es!r}")
+        previo = vistos.setdefault(en, ("codigo", es))
+        if previo[1] != es:
+            errores.append(f"codigo: «{en}» ya se traduce como {previo[1]!r} "
+                           f"en {previo[0]}, aquí como {es!r}")
         salida.setdefault("codigo", {})[en] = es
+
+    salida["preferidos"] = fuente.get("preferidos", [])
+    for nombre in salida["preferidos"]:
+        if nombre not in salida["strings"]:
+            errores.append(f"preferidos: no existe el texto «{nombre}»")
 
     for a in avisos:
         print("aviso:", a)

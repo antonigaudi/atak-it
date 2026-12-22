@@ -1767,7 +1767,7 @@
   },
   "callforfire_text28": {
    "en": "\nLaser Code: ",
-   "es": " Código láser: ",
+   "es": "\nCódigo láser: ",
    "it": "\nCodice laser: "
   },
   "callforfire_text3": {
@@ -1843,7 +1843,7 @@
   "camera_app_summary": {
    "en": "Select the application to be used for quick pictures",
    "es": "Aplicación que se usa para Quick Pic",
-   "it": "Seleziona l'applicazione da usare per le foto rapide"
+   "it": "Seleziona l'applicazione da usare per Quick Pic"
   },
   "camera_app_title": {
    "en": "Camera Application",
@@ -5452,8 +5452,8 @@
   },
   "gain": {
    "en": "Gain: ",
-   "es": "Ganancia: ",
-   "it": "Guadagno: "
+   "es": "Subida: ",
+   "it": "Salita: "
   },
   "gain_1": {
    "en": "Gain",
@@ -5462,8 +5462,8 @@
   },
   "gain_2": {
    "en": "Gain:",
-   "es": "Ganancia:",
-   "it": "Guadagno:"
+   "es": "Subida:",
+   "it": "Salita:"
   },
   "gallery_no_items": {
    "en": "No files in gallery…",
@@ -7977,8 +7977,8 @@
   },
   "loss_2": {
    "en": "Loss:",
-   "es": "Pérdida:",
-   "it": "Perdita:"
+   "es": "Bajada:",
+   "it": "Discesa:"
   },
   "low": {
    "en": "Low",
@@ -9452,7 +9452,7 @@
   },
   "munitions_text6": {
    "en": "Munitions:\n",
-   "es": "Municiones: ",
+   "es": "Municiones:\n",
    "it": "Munizioni:\n"
   },
   "must_select_emergency_type": {
@@ -15047,7 +15047,7 @@
   },
   "readout_text3": {
    "en": "Ordnance Requested: \n",
-   "es": "Munición solicitada:  ",
+   "es": "Munición solicitada: \n",
    "it": "Munizioni richieste: \n"
   },
   "really_quit_msg": {
@@ -19455,7 +19455,7 @@
     "Máximo"
    ],
    "it": [
-    "Nessuna",
+    "Nessuno",
     "Minima",
     "25%",
     "50%",
@@ -19685,7 +19685,7 @@
    ],
    "es": [
     "Usuarios TAK",
-    "Aliados",
+    "Aliado",
     "Hostiles",
     "Personalizado",
     "Todos"
@@ -19706,12 +19706,12 @@
    ],
    "es": [
     "Entrada",
-    "Salida",
-    "Ambas"
+    "Salir",
+    "Ambos"
    ],
    "it": [
     "Ingresso",
-    "Uscita",
+    "Esci",
     "Entrambi"
    ]
   },
@@ -20018,13 +20018,13 @@
     "Continua",
     "Interrumpida",
     "No estándar",
-    "Ninguna"
+    "Ninguno"
    ],
    "it": [
     "Continua",
     "Interrotta",
     "Non standard",
-    "Nessuna"
+    "Nessuno"
    ]
   },
   "self_coord_display_names": {
@@ -20187,5 +20187,14 @@
   "%dm %ds ago": "%dm %ds fa",
   "%ds ago": "%ds fa",
   "Adjust Toolbar Preferences": "Regola le preferenze della barra degli strumenti"
- }
+ },
+ "preferidos": [
+  "title",
+  "title2",
+  "import_manager",
+  "elevation_tools_title",
+  "video_player_title",
+  "mission_package_name",
+  "civ_fire_tools_title"
+ ]
 }

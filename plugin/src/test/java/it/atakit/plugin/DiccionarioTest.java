@@ -33,6 +33,15 @@ public class DiccionarioTest {
         d.anadir("Last Updated: ", "Última actualización: ");
         d.anadir("%dh %dm ago", "hace %dh %dm");
         d.anadir("%d Items (%d including sub-items)", "%d elementos (%d con subelementos)");
+        d.anadir("Route ", "Ruta ");
+        d.anadir("Network", "Red");
+        d.anadir("Select ", "Elegir ");
+        d.anadir("Select", "Seleccionar");
+        d.anadir("Red", "Rojo");
+        d.anadir("Heading", "Rumbo");
+        d.anadirLocal("Title", "Encabezado", "Cabecera");
+        d.anadirLocal("Heading", "Encabezado", "Rumbo");
+        d.anadirLocal("Settings", "Settings", "Otra cosa");
         d.ordenar();
 
         igual("Ajustes", d.traducir("Settings"), "exacto");
@@ -55,6 +64,14 @@ public class DiccionarioTest {
         igual("Última actualización: hace 2h 2m", d.traducir("Last Updated: 2h 2m ago"), "patrón dentro de un hueco");
         igual(null, d.traducir("Mis Items"), "%d no atrapa palabras");
         igual("3 elementos (9 con subelementos)", d.traducir("3 Items (9 including sub-items)"), "dos %d");
+
+        igual(null, d.traducir("Route 1"), "no cambia nombres del usuario");
+        igual("Ruta ", d.traducir("Route "), "prefijo suelto sin completar");
+        igual("Seleccionar", d.traducir("Select"), "el exacto manda sobre el recortado");
+        igual("Rojo", d.traducir("Red"), "texto en inglés igual a otra traducción");
+        igual("Cabecera", d.traducir("Encabezado"), "texto local ambiguo: gana el primero");
+        d.anadirLocal("Network", "Red", "Red");
+        igual(null, d.traducir("Red"), "texto local que ya está bien");
 
         System.out.println(fallos == 0 ? "\nTodo bien" : "\n" + fallos + " fallos");
         System.exit(fallos == 0 ? 0 : 1);
